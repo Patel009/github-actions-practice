@@ -4,16 +4,30 @@ name: First yml Script
 
 on: [push]
 
+
 jobs:
-  first-job:
+  build-stage:
     runs-on: ubuntu-latest
     steps:
-      - name: Step 1 - download repo
-        uses: actions/checkout@v4
+      - name: project build stage
+        uses: actions/checkout@v6
+      - name: simulated build
+        run: echo "1. build app"
 
-      - name: Step 2 - Check files and print info
-        run: |
-          echo "Lession 2 complete"
-          echo "Trigger By ${{ github.actor }}"
-          ls -la
+  test-stage:
+    needs: build-stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: simulating test
+        run: echo "2. Testing app"
+
+
+  deploy-stage:
+    needs: test-stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: simulating deploy
+        run: echo "deploy app to production"
       
+        
+  
